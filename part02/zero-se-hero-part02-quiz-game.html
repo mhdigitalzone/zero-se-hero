@@ -192,7 +192,7 @@
 
     <div class="stats">
       <div class="stat"><div class="num" id="st-xp">۰</div><div class="lbl">XP پوائنٹس</div></div>
-      <div class="stat"><div class="num" id="st-stars">۰</div><div class="lbl">ستارے (کل ۳۶)</div></div>
+      <div class="stat"><div class="num" id="st-stars">۰</div><div class="lbl">ستارے (کل ۳۹)</div></div>
       <div class="stat"><div class="num" id="st-levels">۰/۱۲</div><div class="lbl">لیول مکمل</div></div>
     </div>
     <div class="bar"><div id="home-bar"></div></div>
@@ -203,6 +203,7 @@
     <div class="levels" id="levels"></div>
 
     <div class="home-actions">
+      <button class="btn hidden" id="btn-final-home" type="button">پوری کتاب کا ٹیسٹ دیں</button>
       <button class="btn hidden" id="btn-cert-home" type="button">میرا سرٹیفکیٹ دیکھیں</button>
       <button class="btn ghost" id="btn-sound" type="button">آواز: آن</button>
       <button class="btn danger" id="btn-reset" type="button">پیش رفت دوبارہ شروع کریں</button>
@@ -238,6 +239,7 @@
       <div class="result-score" id="res-score"></div>
       <p id="res-msg"></p>
       <div class="home-actions">
+        <button class="btn hidden" id="btn-res-final" type="button">پوری کتاب کا ٹیسٹ دیں</button>
         <button class="btn hidden" id="btn-res-cert" type="button">میرا سرٹیفکیٹ دیکھیں</button>
         <button class="btn" id="btn-res-retry" type="button">دوبارہ کھیلیں</button>
         <button class="btn ghost" id="btn-res-map" type="button">لیول نقشہ</button>
@@ -249,7 +251,7 @@
   <section id="screen-cert" class="hidden">
     <div class="panel">
       <h2>مبارک ہو، ہیرو!</h2>
-      <p>آپ نے پارٹ 02 کے تمام ۱۲ لیول مکمل کر لیے۔ اپنا نام لکھیں اور اپنا سرٹیفکیٹ دیکھیں۔</p>
+      <p>آپ نے تمام ۱۲ لیول اور پوری کتاب کا ٹیسٹ مکمل کر لیا۔ اپنا نام لکھیں اور اپنا سرٹیفکیٹ دیکھیں۔</p>
       <div class="name-row">
         <input id="cert-name-input" type="text" maxlength="40" placeholder="اپنا نام یہاں لکھیں">
         <button class="btn" id="btn-make-cert" type="button">سرٹیفکیٹ بنائیں</button>
@@ -261,12 +263,15 @@
       <div class="for">یہ سرٹیفکیٹ دیا جاتا ہے</div>
       <div><span class="cname" id="cert-name">طالب علم</span></div>
       <p>جنہوں نے <b>زیرو سے ہیرو — پارٹ 02: آن لائن بزنس کے آئیڈیاز</b><br>
-      کوئز گیم کے تمام ۱۲ لیول کامیابی سے مکمل کیے۔</p>
+      کوئز گیم کے تمام ۱۲ لیول اور پوری کتاب کا ٹیسٹ کامیابی سے مکمل کیا۔</p>
       <div class="totals">
-        <div><div class="n" id="cert-stars">۰</div><div class="l">ستارے (کل ۳۶)</div></div>
+        <div><div class="n" id="cert-stars">۰</div><div class="l">ستارے (کل ۳۹)</div></div>
         <div><div class="n" id="cert-xp">۰</div><div class="l">XP پوائنٹس</div></div>
         <div><div class="n">۱۲/۱۲</div><div class="l">لیول مکمل</div></div>
+        <div><div class="n" id="cert-final">۰/۱۲</div><div class="l">پوری کتاب کا ٹیسٹ</div></div>
+        <div><div class="n" id="cert-total">۰/۷۲</div><div class="l">کل اسکور</div></div>
       </div>
+      <div id="cert-detail" style="text-align:right;line-height:2;font-size:15px;margin-top:10px"></div>
       <div class="date" id="cert-date"></div>
     </div>
     <div class="home-actions">
@@ -503,7 +508,11 @@ var LEVELS = [
 ]}
 ];
 
-var PASS_MARK = 4;          /* 4/5 = pass; agla level sirf kitab ke button se khulta hai */
+var PASS_MARK = 4;          /* 4/5 = pass */
+var FINAL_PASS = 9;         /* poori kitab ka test: 9/12 = pass */
+var FINAL_TITLE = "پوری کتاب کا ٹیسٹ";
+/* Final test: har sabaq se aik sawal (levels ke sawalon mein se chuna hua) */
+var FINAL_QUESTIONS = LEVELS.map(function(lv, i){ return lv.questions[i % lv.questions.length]; });          /* 4/5 = pass; agla level sirf kitab ke button se khulta hai */
 var XP_PER_CORRECT = 20;    /* XP from best score of each level */
 var STORE_KEY = "zsh-part02-quiz-v1";
 var LETTERS = ["ا","ب","ج","د"];
@@ -512,14 +521,18 @@ var URDU_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 function ur(n){ return String(n).replace(/[0-9]/g, function(d){ return URDU_DIGITS[+d]; }); }
 function $(id){ return document.getElementById(id); }
 function starsFor(score){ return score >= 5 ? 3 : score >= 4 ? 2 : score >= 3 ? 1 : 0; }
+function starsForFinal(score){ return score >= 12 ? 3 : score >= 10 ? 2 : score >= 9 ? 1 : 0; }
+function questionsFor(n){ return n === 13 ? FINAL_QUESTIONS : LEVELS[n-1].questions; }
+function finalPassed(){ return (state.finalBest || 0) >= FINAL_PASS; }
 
 /* ---------- state (localStorage, survives reopen) ---------- */
-var state = { unlocked:1, best:{}, sound:true, name:"" };
+var state = { unlocked:1, best:{}, finalBest:0, sound:true, name:"" };
 try {
   var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
   if (saved && typeof saved === "object") {
     state.unlocked = Math.min(12, Math.max(1, saved.unlocked || 1));
     state.best = saved.best || {};
+    state.finalBest = saved.finalBest || 0;
     state.sound = saved.sound !== false;
     state.name = saved.name || "";
   }
@@ -530,17 +543,24 @@ function save(){
 function totalXP(){
   var xp = 0;
   for (var k in state.best) xp += state.best[k] * XP_PER_CORRECT;
+  xp += (state.finalBest || 0) * XP_PER_CORRECT;
   return xp;
 }
 function totalStars(){
   var s = 0;
   for (var k in state.best) s += starsFor(state.best[k]);
+  s += starsForFinal(state.finalBest || 0);
   return s;
 }
 function passedCount(){
   var c = 0;
-  for (var k in state.best) if (state.best[k] >= PASS_MARK) c++;
+  for (var n = 1; n <= 12; n++) if ((state.best[n] || 0) >= PASS_MARK) c++;
   return c;
+}
+function totalScore(){
+  var t = state.finalBest || 0;
+  for (var n = 1; n <= 12; n++) t += state.best[n] || 0;
+  return t;
 }
 
 /* ---------- sound (WebAudio, no external files) ---------- */
@@ -589,7 +609,8 @@ function renderHome(){
   $("home-bar").style.width = pct + "%";
   $("home-bar-pct").textContent = ur(pct) + "٪";
   $("btn-sound").textContent = state.sound ? "آواز: آن" : "آواز: بند";
-  $("btn-cert-home").classList.toggle("hidden", passedCount() !== 12);
+  $("btn-final-home").classList.toggle("hidden", !(passedCount() === 12 && !finalPassed()));
+  $("btn-cert-home").classList.toggle("hidden", !finalPassed());
 
   var box = $("levels");
   box.innerHTML = "";
@@ -624,23 +645,22 @@ function renderHome(){
 var cur = { level:1, idx:0, score:0, answered:false };
 
 function startLevel(n){
-  cur = { level:n, idx:0, score:0, answered:false };
-  $("quiz-title").textContent = "لیول " + ur(n) + " — " + LEVELS[n-1].title;
+  cur = { level:n, idx:0, score:0, answered:false, total:questionsFor(n).length };
+  $("quiz-title").textContent = n === 13 ? FINAL_TITLE + " — ۱۲ سوال" : "لیول " + ur(n) + " — " + LEVELS[n-1].title;
   show("screen-quiz");
   renderQuestion();
 }
 
 function renderQuestion(){
-  var lv = LEVELS[cur.level - 1];
-  var item = lv.questions[cur.idx];
+  var item = questionsFor(cur.level)[cur.idx];
   cur.answered = false;
-  $("q-count").textContent = "سوال " + ur(cur.idx + 1) + " از " + ur(5);
+  $("q-count").textContent = "سوال " + ur(cur.idx + 1) + " از " + ur(cur.total);
   $("quiz-score").textContent = "درست: " + ur(cur.score);
-  $("quiz-bar").style.width = (cur.idx / 5 * 100) + "%";
+  $("quiz-bar").style.width = (cur.idx / cur.total * 100) + "%";
   $("q-text").textContent = item.q;
   $("q-feedback").className = "feedback hidden";
   $("next-row").classList.add("hidden");
-  $("btn-next").textContent = cur.idx === 4 ? "نتیجہ دیکھیں" : "اگلا سوال";
+  $("btn-next").textContent = cur.idx === cur.total - 1 ? "نتیجہ دیکھیں" : "اگلا سوال";
 
   /* Shuffle option order every play so the correct answer moves around. */
   cur.order = [0,1,2,3];
@@ -664,7 +684,7 @@ function renderQuestion(){
 function answer(pos, btn){
   if (cur.answered) return;
   cur.answered = true;
-  var item = LEVELS[cur.level - 1].questions[cur.idx];
+  var item = questionsFor(cur.level)[cur.idx];
   var chosen = cur.order[pos];
   var opts = $("q-opts").children;
   var fb = $("q-feedback");
@@ -692,13 +712,14 @@ function answer(pos, btn){
     fb.appendChild(document.createTextNode(item.why));
   }
   $("quiz-score").textContent = "درست: " + ur(cur.score);
-  $("quiz-bar").style.width = ((cur.idx + 1) / 5 * 100) + "%";
+  $("quiz-bar").style.width = ((cur.idx + 1) / cur.total * 100) + "%";
   $("next-row").classList.remove("hidden");
   $("btn-next").focus();
 }
 
 function finishLevel(){
   var n = cur.level, score = cur.score;
+  if (n === 13) { finishFinal(score); return; }
   var passed = score >= PASS_MARK;
   if (state.best[n] === undefined || score > state.best[n]) state.best[n] = score;
   save();
@@ -709,19 +730,48 @@ function finishLevel(){
   if (passed) {
     sndFanfare(); confetti();
     $("res-title").textContent = n === 12 ? "آخری لیول بھی مکمل!" : "مبارک ہو! لیول پاس ہو گیا";
-    if (passedCount() === 12) {
-      $("res-msg").textContent = "تمام ۱۲ لیول مکمل ہو گئے ہیں۔ اپنا سرٹیفکیٹ دیکھیں۔";
+    if (passedCount() === 12 && !finalPassed()) {
+      $("res-msg").textContent = "تمام ۱۲ لیول مکمل ہو گئے ہیں۔ اب پوری کتاب کا ٹیسٹ دیں — ۱۲ سوال، ہر سبق سے ایک سوال۔ پاس ہونے کے لیے ۹ درست جواب چاہئیں۔";
+      $("btn-res-final").classList.remove("hidden");
+      $("btn-res-cert").classList.add("hidden");
+    } else if (passedCount() === 12 && finalPassed()) {
+      $("res-msg").textContent = "تمام لیول اور پوری کتاب کا ٹیسٹ مکمل ہے۔ اپنا سرٹیفکیٹ دیکھیں۔";
+      $("btn-res-final").classList.add("hidden");
       $("btn-res-cert").classList.remove("hidden");
     } else {
       $("res-msg").textContent = (score === 5
         ? "پانچوں جواب درست — تین ستارے! آپ واقعی ہیرو ہیں۔ "
         : "بہت خوب! چاہیں تو دوبارہ کھیل کر تین ستارے بھی لے سکتے ہیں۔ ") +
         "اگلا سبق کتاب سے پڑھیں، پھر اسی سبق کا کوئز کھیلیں۔";
+      $("btn-res-final").classList.add("hidden");
       $("btn-res-cert").classList.add("hidden");
     }
   } else {
     $("res-title").textContent = "کوئی بات نہیں، دوبارہ کوشش کریں";
     $("res-msg").textContent = "پاس ہونے کے لیے ۵ میں سے کم از کم ۴ درست جواب چاہئیں۔ سبق ایک بار پھر پڑھ کر دوبارہ کھیلیں — آپ کر سکتے ہیں!";
+    $("btn-res-final").classList.add("hidden");
+    $("btn-res-cert").classList.add("hidden");
+  }
+  show("screen-result");
+}
+
+function finishFinal(score){
+  var passed = score >= FINAL_PASS;
+  if (score > (state.finalBest || 0)) state.finalBest = score;
+  save();
+  $("res-stars").innerHTML = starRow(starsForFinal(score));
+  $("res-score").innerHTML = "پوری کتاب کے ٹیسٹ کا اسکور: <b>" + ur(score) + " / " + ur(12) + "</b>" +
+    " &nbsp;•&nbsp; کل اسکور: <b>" + ur(totalScore()) + " / " + ur(72) + "</b>" +
+    " &nbsp;•&nbsp; XP: <b>" + ur(totalXP()) + "</b>";
+  $("btn-res-final").classList.add("hidden");
+  if (passed) {
+    sndFanfare(); confetti();
+    $("res-title").textContent = "مبارک ہو! پوری کتاب کا ٹیسٹ پاس ہو گیا";
+    $("res-msg").textContent = "آپ نے پوری کتاب کا ٹیسٹ پاس کر لیا۔ اپنا سرٹیفکیٹ دیکھیں، جس میں ہر لیول کی کارکردگی اور کل اسکور درج ہے۔";
+    $("btn-res-cert").classList.remove("hidden");
+  } else {
+    $("res-title").textContent = "کوئی بات نہیں، دوبارہ کوشش کریں";
+    $("res-msg").textContent = "پوری کتاب کا ٹیسٹ پاس کرنے کے لیے ۱۲ میں سے کم از کم ۹ درست جواب چاہئیں۔ کتاب کے اسباق ایک بار پھر دہرا کر دوبارہ ٹیسٹ دیں — آپ کر سکتے ہیں!";
     $("btn-res-cert").classList.add("hidden");
   }
   show("screen-result");
@@ -747,6 +797,17 @@ function renderCert(){
   $("cert-name-input").value = state.name || "";
   $("cert-stars").textContent = ur(totalStars());
   $("cert-xp").textContent = ur(totalXP());
+  $("cert-final").textContent = ur(state.finalBest || 0) + "/" + ur(12);
+  $("cert-total").textContent = ur(totalScore()) + "/" + ur(72);
+  var rows = "<b>ہر لیول کی کارکردگی:</b><br>";
+  LEVELS.forEach(function(lv, i){
+    var n = i + 1, best = state.best[n] || 0;
+    rows += "لیول " + ur(n) + " — " + lv.title + ": " + ur(best) + "/" + ur(5) +
+      " (" + ur(starsFor(best)) + " ستارے)<br>";
+  });
+  rows += "<b>پوری کتاب کا ٹیسٹ: " + ur(state.finalBest || 0) + "/" + ur(12) +
+    " (" + ur(starsForFinal(state.finalBest || 0)) + " ستارے)</b>";
+  $("cert-detail").innerHTML = rows;
   var d = new Date(), dateTxt;
   try { dateTxt = d.toLocaleDateString("ur-PK", {day:"numeric", month:"long", year:"numeric"}); }
   catch(e) { dateTxt = d.toLocaleDateString(); }
@@ -757,7 +818,7 @@ function renderCert(){
 /* ---------- wiring ---------- */
 $("btn-next").addEventListener("click", function(){
   sndClick();
-  if (cur.idx < 4) { cur.idx++; renderQuestion(); }
+  if (cur.idx < cur.total - 1) { cur.idx++; renderQuestion(); }
   else finishLevel();
 });
 $("btn-quit").addEventListener("click", function(){ sndClick(); renderHome(); });
@@ -765,8 +826,10 @@ $("btn-res-map").addEventListener("click", function(){ sndClick(); renderHome();
 $("btn-res-retry").addEventListener("click", function(){ sndClick(); startLevel(cur.level); });
 $("btn-res-cert").addEventListener("click", function(){
   sndClick();
-  if (passedCount() === 12) renderCert();
+  if (finalPassed()) renderCert();
 });
+$("btn-res-final").addEventListener("click", function(){ sndClick(); startLevel(13); });
+$("btn-final-home").addEventListener("click", function(){ sndClick(); startLevel(13); });
 $("btn-cert-home").addEventListener("click", function(){ sndClick(); renderCert(); });
 $("btn-cert-map").addEventListener("click", function(){ sndClick(); renderHome(); });
 $("btn-make-cert").addEventListener("click", function(){
@@ -781,7 +844,7 @@ $("btn-sound").addEventListener("click", function(){
 $("btn-reset").addEventListener("click", function(){ $("reset-modal").classList.remove("hidden"); });
 $("btn-reset-no").addEventListener("click", function(){ $("reset-modal").classList.add("hidden"); });
 $("btn-reset-yes").addEventListener("click", function(){
-  state = { unlocked:1, best:{}, sound:state.sound, name:"" };
+  state = { unlocked:1, best:{}, finalBest:0, sound:state.sound, name:"" };
   save();
   $("reset-modal").classList.add("hidden");
   renderHome();
@@ -791,7 +854,9 @@ $("btn-reset-yes").addEventListener("click", function(){
 (function(){
   var m = /[?&#]level=(\d{1,2})/.exec(window.location.search + window.location.hash);
   var n = m ? parseInt(m[1], 10) : 0;
-  if (n >= 1 && n <= 12) {
+  if (n === 13) {
+    startLevel(13);
+  } else if (n >= 1 && n <= 12) {
     if (n > state.unlocked) { state.unlocked = n; save(); }
     startLevel(n);
   } else {
