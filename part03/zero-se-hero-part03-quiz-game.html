@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>زیرو سے ہیرو — پارٹ 03 کوئز گیم | اسٹارٹپ آن لائن بزنس پلاننگ</title>
+<meta name="description" content="Zero Se Hero Part 03 — Startup Online Business Planning quiz learning game. 12 levels, 60 sawal, Urdu mein. MH Digital Zone.">
+<style>
+  :root{
+    --navy:#081a3d; --navy2:#0d2657; --navy3:#12306e;
+    --gold:#d4af37; --gold2:#f0c75e; --gold-soft:#f7e3a1;
+    --ink:#12203f; --paper:#ffffff; --muted:#b9c6e4;
+    --green:#1d9d5f; --green-bg:#e2f6ea;
+    --red:#d63a3a; --red-bg:#fde7e7;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(212,175,55,.20), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(18,48,110,.55), transparent 60%),
+      linear-gradient(180deg,var(--navy) 0%, #050f28 100%);
+    color:#fff; min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+  button{font-family:inherit;cursor:pointer}
+  .hidden{display:none !important}
+
+  /* ---------- Header ---------- */
+  .brand{text-align:center;padding:10px 0 4px}
+  .brand .zone{letter-spacing:3px;font-family:Arial,sans-serif;font-size:12px;color:var(--gold2);font-weight:bold;margin-bottom:14px}
+  .brand h1{margin:10px 0 0;padding-top:8px;font-size:clamp(26px,7vw,38px);line-height:1.9;color:#fff;font-weight:bold}
+  .brand h1 .gold{color:var(--gold2)}
+  .brand .sub{margin:2px 0 0;color:var(--muted);font-size:16px;line-height:2}
+  .rule{width:120px;height:3px;border-radius:3px;margin:12px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+  /* ---------- Stats bar ---------- */
+  .stats{display:flex;gap:10px;margin:20px 0 14px}
+  .stat{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);
+    border-radius:var(--radius);padding:10px 6px;text-align:center}
+  .stat .num{font-size:24px;line-height:1.6;color:var(--gold2);font-weight:bold}
+  .stat .lbl{font-size:13px;color:var(--muted);line-height:1.9}
+  .bar{height:14px;background:rgba(255,255,255,.10);border-radius:99px;overflow:hidden;
+    border:1px solid rgba(212,175,55,.35)}
+  .bar > div{height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--gold),var(--gold2));
+    transition:width .6s ease}
+  .bar-lbl{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;line-height:2;margin-top:2px}
+
+  /* ---------- Level map ---------- */
+  .map-title{font-size:20px;line-height:2;margin:22px 0 4px;color:#fff}
+  .map-hint{color:var(--muted);font-size:15px;line-height:2;margin:0 0 14px}
+  .levels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:420px){.levels{grid-template-columns:1fr}}
+  .level{
+    text-align:right;background:linear-gradient(160deg,var(--navy3),var(--navy2));
+    border:1.5px solid rgba(212,175,55,.45);border-radius:var(--radius);
+    padding:14px 16px;color:#fff;min-height:104px;width:100%;
+    display:flex;flex-direction:column;gap:2px;transition:transform .12s ease,border-color .12s ease;
+  }
+  .level:active{transform:scale(.98)}
+  .level .top{display:flex;align-items:center;justify-content:space-between}
+  .level .no{font-family:Arial,sans-serif;font-weight:bold;font-size:13px;color:var(--navy);
+    background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:99px;padding:2px 12px;line-height:1.7}
+  .level .stars{font-size:19px;letter-spacing:2px;color:rgba(255,255,255,.25);line-height:1.4}
+  .level .stars .on{color:var(--gold2)}
+  .level .name{font-size:17px;line-height:2;font-weight:bold}
+  .level .state{font-size:13.5px;color:var(--muted);line-height:1.9}
+  .level.locked{opacity:.55;border-color:rgba(255,255,255,.18);cursor:not-allowed}
+  .level.locked .no{background:rgba(255,255,255,.18);color:#dbe4f7}
+  .level.done{border-color:var(--gold)}
+  .level .lock-ic{width:18px;height:18px;fill:var(--muted);vertical-align:middle}
+
+  .home-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .btn{
+    border:none;border-radius:14px;min-height:56px;padding:8px 22px;
+    font-size:17px;line-height:1.9;font-weight:bold;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);
+    box-shadow:0 6px 18px rgba(212,175,55,.30);flex:1;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:rgba(255,255,255,.07);color:#fff;border:1.5px solid rgba(255,255,255,.28);
+    box-shadow:none}
+  .btn.danger{background:transparent;color:#ffb3b3;border:1.5px solid rgba(214,58,58,.6);box-shadow:none}
+  .foot{text-align:center;color:var(--muted);font-size:13.5px;line-height:2.1;margin-top:26px}
+  .foot .en{font-family:Arial,sans-serif;letter-spacing:2px;font-size:11px;color:var(--gold)}
+
+  /* ---------- Quiz ---------- */
+  .quiz-head{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+  .back-btn{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.28);color:#fff;
+    border-radius:12px;min-width:52px;min-height:52px;font-size:15px;line-height:1.8;padding:4px 12px}
+  .quiz-head .ttl{flex:1;font-size:18px;line-height:1.95;font-weight:bold}
+  .quiz-head .score{background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.5);
+    color:var(--gold2);border-radius:99px;padding:4px 14px;font-size:15px;line-height:1.9;white-space:nowrap}
+  .q-card{background:var(--paper);color:var(--ink);border-radius:22px;padding:20px 18px 18px;
+    box-shadow:0 18px 40px rgba(0,0,0,.35);margin-top:14px}
+  .q-count{color:#7a6a2a;font-size:14px;line-height:1.9;font-weight:bold}
+  .q-text{font-size:21px;line-height:2.15;font-weight:bold;margin:4px 0 16px}
+  .opts{display:flex;flex-direction:column;gap:11px}
+  .opt{
+    text-align:right;width:100%;min-height:64px;padding:10px 16px;
+    background:#f2f5fd;border:2px solid #d4def3;border-radius:16px;
+    font-size:17.5px;line-height:2;color:var(--ink);
+    display:flex;align-items:center;gap:12px;transition:transform .1s ease;
+  }
+  .opt:active{transform:scale(.99)}
+  .opt .letter{flex:0 0 auto;width:36px;height:36px;border-radius:50%;
+    background:var(--navy2);color:var(--gold2);display:flex;align-items:center;justify-content:center;
+    font-size:16px;line-height:1;padding-top:4px}
+  .opt.correct{background:var(--green-bg);border-color:var(--green)}
+  .opt.correct .letter{background:var(--green);color:#fff}
+  .opt.wrong{background:var(--red-bg);border-color:var(--red)}
+  .opt.wrong .letter{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.dim{opacity:.55}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}
+    40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+  .shake{animation:shake .45s ease}
+  @media (prefers-reduced-motion:reduce){.shake{animation:none}.bar>div{transition:none}}
+  .feedback{margin-top:16px;border-radius:16px;padding:12px 16px;font-size:16.5px;line-height:2.05}
+  .feedback.good{background:var(--green-bg);border:1.5px solid var(--green);color:#0d5c36}
+  .feedback.bad{background:var(--red-bg);border:1.5px solid var(--red);color:#7d1717}
+  .feedback b{font-size:18px}
+  .next-row{margin-top:16px}
+  .next-row .btn{width:100%}
+
+  /* ---------- Result / certificate ---------- */
+  .panel{background:linear-gradient(160deg,var(--navy3),var(--navy2));
+    border:1.5px solid rgba(212,175,55,.5);border-radius:22px;
+    padding:26px 20px;text-align:center;margin-top:18px}
+  .panel h2{margin:0;font-size:26px;line-height:2}
+  .panel p{color:var(--muted);font-size:16.5px;line-height:2.1;margin:6px 0}
+  .big-stars{font-size:52px;letter-spacing:10px;line-height:1.5;color:rgba(255,255,255,.22)}
+  .big-stars .on{color:var(--gold2);text-shadow:0 0 22px rgba(240,199,94,.55)}
+  .result-score{font-size:20px;line-height:2;color:#fff}
+  .result-score b{color:var(--gold2)}
+  .panel .home-actions{margin-top:18px}
+  .cert{
+    background:linear-gradient(180deg,#fffdf4,#fdf3d3);color:var(--ink);
+    border:3px double var(--gold);border-radius:20px;padding:28px 20px;text-align:center;
+    margin-top:18px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .cert .zone{font-family:Arial,sans-serif;letter-spacing:3px;font-size:11px;color:#8a6d1c;font-weight:bold}
+  .cert h2{margin:4px 0 0;font-size:27px;line-height:2;color:var(--navy)}
+  .cert .for{color:#5a4a16;font-size:15.5px;line-height:2;margin-top:6px}
+  .cert .cname{font-size:30px;line-height:2.1;font-weight:bold;color:var(--navy2);
+    border-bottom:2px solid var(--gold);display:inline-block;padding:0 26px}
+  .cert p{font-size:16.5px;line-height:2.15;margin:10px 0 0}
+  .cert .totals{display:flex;gap:10px;margin-top:16px}
+  .cert .totals div{flex:1;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.55);
+    border-radius:14px;padding:8px 4px}
+  .cert .totals .n{font-size:21px;font-weight:bold;color:var(--navy);line-height:1.7}
+  .cert .totals .l{font-size:13px;color:#5a4a16;line-height:1.9}
+  .cert .date{margin-top:14px;color:#5a4a16;font-size:14px;line-height:2}
+  .name-row{display:flex;gap:10px;margin-top:16px}
+  .name-row input{
+    flex:1;min-height:56px;border-radius:14px;border:1.5px solid rgba(212,175,55,.55);
+    background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:17px;
+    padding:6px 16px;text-align:right;line-height:1.9;min-width:0}
+  .name-row input::placeholder{color:var(--muted)}
+  .name-row .btn{flex:0 0 auto}
+
+  /* ---------- Modal / confetti ---------- */
+  .modal{position:fixed;inset:0;background:rgba(3,8,24,.72);display:flex;
+    align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal .box{background:var(--navy2);border:1.5px solid rgba(212,175,55,.55);
+    border-radius:20px;padding:24px 20px;max-width:420px;width:100%;text-align:center}
+  .modal h3{margin:0;font-size:21px;line-height:2}
+  .modal p{color:var(--muted);font-size:15.5px;line-height:2.05}
+  .confetti{position:fixed;top:-14px;width:10px;height:16px;z-index:60;pointer-events:none;
+    border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(108vh) rotate(680deg);opacity:.15}}
+  @media (prefers-reduced-motion:reduce){.confetti{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HOME / LEVEL MAP ============ -->
+  <section id="screen-home">
+    <div class="brand">
+      <div class="zone">MH DIGITAL ZONE</div>
+      <h1>زیرو سے ہیرو <span class="gold">کوئز گیم</span></h1>
+      <p class="sub">پارٹ 03 — اسٹارٹپ آن لائن بزنس پلاننگ<br>۱۲ لیول &nbsp;•&nbsp; ۶۰ سوال &nbsp;•&nbsp; ہر لیول میں ۵ سوال</p>
+      <div class="rule"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num" id="st-xp">۰</div><div class="lbl">XP پوائنٹس</div></div>
+      <div class="stat"><div class="num" id="st-stars">۰</div><div class="lbl">ستارے (کل ۳۹)</div></div>
+      <div class="stat"><div class="num" id="st-levels">۰/۱۲</div><div class="lbl">لیول مکمل</div></div>
+    </div>
+    <div class="bar"><div id="home-bar"></div></div>
+    <div class="bar-lbl"><span>مجموعی پیش رفت</span><span id="home-bar-pct">۰٪</span></div>
+
+    <h2 class="map-title">لیول منتخب کریں</h2>
+    <p class="map-hint">ہر لیول میں ۵ سوال ہیں۔ ہر سبق کا کوئز کتاب کے اسی سبق کے بٹن سے کھیلیں۔</p>
+    <div class="levels" id="levels"></div>
+
+    <div class="home-actions">
+      <button class="btn hidden" id="btn-final-home" type="button">پوری کتاب کا ٹیسٹ دیں</button>
+      <button class="btn hidden" id="btn-cert-home" type="button">میرا سرٹیفکیٹ دیکھیں</button>
+      <button class="btn ghost" id="btn-sound" type="button">آواز: آن</button>
+      <button class="btn danger" id="btn-reset" type="button">پیش رفت دوبارہ شروع کریں</button>
+    </div>
+
+    <p class="foot">سیکھیں، عمل کریں، آگے بڑھیں<br><span class="en">ZERO SE HERO — PART 03</span></p>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="quiz-head">
+      <button class="back-btn" id="btn-quit" type="button">واپس</button>
+      <div class="ttl" id="quiz-title"></div>
+      <div class="score" id="quiz-score"></div>
+    </div>
+    <div class="bar"><div id="quiz-bar"></div></div>
+    <div class="q-card">
+      <div class="q-count" id="q-count"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="feedback hidden" id="q-feedback" aria-live="polite"></div>
+      <div class="next-row hidden" id="next-row">
+        <button class="btn" id="btn-next" type="button">اگلا سوال</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-result" class="hidden">
+    <div class="panel">
+      <h2 id="res-title"></h2>
+      <div class="big-stars" id="res-stars"></div>
+      <div class="result-score" id="res-score"></div>
+      <p id="res-msg"></p>
+      <div class="home-actions">
+        <button class="btn hidden" id="btn-res-final" type="button">پوری کتاب کا ٹیسٹ دیں</button>
+        <button class="btn hidden" id="btn-res-cert" type="button">میرا سرٹیفکیٹ دیکھیں</button>
+        <button class="btn" id="btn-res-retry" type="button">دوبارہ کھیلیں</button>
+        <button class="btn ghost" id="btn-res-map" type="button">لیول نقشہ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATE ============ -->
+  <section id="screen-cert" class="hidden">
+    <div class="panel">
+      <h2>مبارک ہو، ہیرو!</h2>
+      <p>آپ نے تمام ۱۲ لیول اور پوری کتاب کا ٹیسٹ مکمل کر لیا۔ اپنا نام لکھیں اور اپنا سرٹیفکیٹ دیکھیں۔</p>
+      <div class="name-row">
+        <input id="cert-name-input" type="text" maxlength="40" placeholder="اپنا نام یہاں لکھیں">
+        <button class="btn" id="btn-make-cert" type="button">سرٹیفکیٹ بنائیں</button>
+      </div>
+    </div>
+    <div class="cert" id="cert-card">
+      <div class="zone">MH DIGITAL ZONE — ZERO SE HERO</div>
+      <h2>تکمیل کا سرٹیفکیٹ</h2>
+      <div class="for">یہ سرٹیفکیٹ دیا جاتا ہے</div>
+      <div><span class="cname" id="cert-name">طالب علم</span></div>
+      <p>جنہوں نے <b>زیرو سے ہیرو — پارٹ 03: اسٹارٹپ آن لائن بزنس پلاننگ</b><br>
+      کوئز گیم کے تمام ۱۲ لیول اور پوری کتاب کا ٹیسٹ کامیابی سے مکمل کیا۔</p>
+      <div class="totals">
+        <div><div class="n" id="cert-stars">۰</div><div class="l">ستارے (کل ۳۹)</div></div>
+        <div><div class="n" id="cert-xp">۰</div><div class="l">XP پوائنٹس</div></div>
+        <div><div class="n">۱۲/۱۲</div><div class="l">لیول مکمل</div></div>
+        <div><div class="n" id="cert-final">۰/۱۲</div><div class="l">پوری کتاب کا ٹیسٹ</div></div>
+        <div><div class="n" id="cert-total">۰/۷۲</div><div class="l">کل اسکور</div></div>
+      </div>
+      <div id="cert-detail" style="text-align:right;line-height:2;font-size:15px;margin-top:10px"></div>
+      <div class="date" id="cert-date"></div>
+    </div>
+    <div class="home-actions">
+      <button class="btn ghost" id="btn-cert-map" type="button">لیول نقشہ پر واپس</button>
+    </div>
+    <p class="foot">سیکھیں، عمل کریں، آگے بڑھیں<br><span class="en">MH DIGITAL ZONE</span></p>
+  </section>
+
+</div>
+
+<!-- ============ RESET MODAL ============ -->
+<div class="modal hidden" id="reset-modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h3>پیش رفت ختم کر دیں؟</h3>
+    <p>تمام لیول، ستارے اور XP ختم ہو جائیں گے اور گیم پہلے لیول سے شروع ہوگی۔</p>
+    <div class="home-actions">
+      <button class="btn danger" id="btn-reset-yes" type="button">ہاں، دوبارہ شروع کریں</button>
+      <button class="btn ghost" id="btn-reset-no" type="button">نہیں، رہنے دیں</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================================================================
+   Zero Se Hero — Part 03 Quiz Game
+   اسٹارٹپ آن لائن بزنس پلاننگ — 12 levels x 5 MCQs = 60 sawal
+   Single self-contained file: no external files, works offline.
+   ================================================================ */
+var LEVELS = [
+{ title:"بزنس پلان کیا ہے اور کیوں ضروری ہے؟", questions:[
+  {q:"بزنس پلان کیا ہوتا ہے؟",
+   o:["کاروبار کا نقشہ، جو پیسہ لگانے سے پہلے بنتا ہے","بینک کے لیے لکھی گئی لمبی رپورٹ","اشتہار کا خوبصورت ڈیزائن","دکان کے نام کی فہرست"], a:0,
+   why:"بزنس پلان کاروبار کا نقشہ ہے — جیسے سفر سے پہلے راستہ دیکھا جاتا ہے۔"},
+  {q:"بزنس پلان میں کون سی باتیں لکھنا ضروری ہیں؟",
+   o:["صرف دکان کا کرایہ","کیا بیچیں گے، کس کو بیچیں گے، قیمت کیا ہوگی اور گاہک تک کیسے پہنچیں گے","صرف دوستوں کے نام","صرف منافع کا خواب"], a:1,
+   why:"پلان میں پروڈکٹ، گاہک، قیمت اور فروخت کا راستہ — یہ چار باتیں لازمی ہیں۔"},
+  {q:"پلان کے بغیر اکثر لوگ سب سے پہلی غلطی کیا کرتے ہیں؟",
+   o:["پہلے حساب لکھ لیتے ہیں","پہلے گاہک تلاش کرتے ہیں","پہلے اسٹاک بھر لیتے ہیں، پھر سوچتے ہیں کہ بیچیں گے کس کو","پہلے قیمت طے کرتے ہیں"], a:2,
+   why:"پلان اس ترتیب کو الٹ دیتا ہے: پہلے گاہک اور حساب، پھر خرچ۔"},
+  {q:"کاروبار شروع کرنے کی صحیح ترتیب کون سی ہے؟",
+   o:["پہلے خرچ، پھر حساب","پہلے گاہک اور حساب، پھر خرچ","پہلے قرض، پھر منصوبہ","پہلے اشتہار، پھر پروڈکٹ"], a:1,
+   why:"پہلے حساب، پھر خرچ — یہی صحیح ترتیب ہے۔"},
+  {q:"کتاب کی مثال میں آن لائن جوتے بیچنے والے نوجوان نے پہلا اسٹاک کتنا رکھا؟",
+   o:["سو جوڑے","پچاس جوڑے","دس جوڑے","ایک بھی نہیں"], a:2,
+   why:"اس نے ایک صفحے کے پلان میں پہلا اسٹاک صرف دس جوڑے رکھا اور بڑے نقصان سے بچ گیا۔"}
+]},
+{ title:"اپنے کاروبار کا مقصد اور وژن لکھنا", questions:[
+  {q:"کاروبار کا مقصد کیا بتاتا ہے؟",
+   o:["کاروبار کل کہاں ہوگا","کاروبار آج کس کے لیے اور کیوں ہے","حریف کی قیمت کیا ہے","اسٹاک کتنا ہے"], a:1,
+   why:"مقصد آج کی وجہ ہے: آپ کا کاروبار آج کس کے لیے اور کیوں ہے۔"},
+  {q:"وژن کس بات کو کہتے ہیں؟",
+   o:["آج کی فروخت","روز کا خرچ","آپ کاروبار کو کل کہاں دیکھنا چاہتے ہیں","گاہک کی شکایت"], a:2,
+   why:"وژن کل کی منزل ہے — مقصد زمین ہے اور وژن منزل۔"},
+  {q:"اچھے مقصد میں کون سی تین باتیں ہونا چاہئیں؟",
+   o:["گاہک، مسئلہ اور حل","نام، پتہ اور فون","قیمت، رعایت اور اشتہار","اسٹاک، دکان اور گاڑی"], a:0,
+   why:"مقصد یوں لکھیں: میں کس کی، کون سی مشکل، کیسے آسان کروں گا۔"},
+  {q:"وژن کیسا رکھنا چاہیے؟",
+   o:["بہت بڑا دعویٰ، چاہے سچ نہ ہو","سچا اور قابلِ پیمائش","صرف دوسروں کو دکھانے کے لیے","ہر روز بدلنے والا"], a:1,
+   why:"وژن سچا اور قابلِ پیمائش رکھیں، بڑے دعوے نہ کریں۔"},
+  {q:"کتاب کی مثال میں سلائی والے سوٹ بیچنے والی خاتون مہنگے ڈیزائنر کپڑوں کی طرف کیوں نہیں گئیں؟",
+   o:["ان کے پاس وقت نہیں تھا","ان کا مقصد واضح تھا: گھر بیٹھی خواتین کو مناسب قیمت میں اچھا سوٹ دینا","ڈیزائنر کپڑے ملتے نہیں تھے","گاہکوں نے منع کیا تھا"], a:1,
+   why:"واضح مقصد ہر نئے خیال کو پرکھتا ہے اور مشکل وقت میں سمت دیتا ہے۔"}
+]},
+{ title:"ہدف گاہک کی واضح تعریف", questions:[
+  {q:"سب کو بیچنے کی کوشش کا عام نتیجہ کیا ہوتا ہے؟",
+   o:["سب خرید لیتے ہیں","اکثر کوئی نہیں خریدتا","قیمت بڑھ جاتی ہے","اسٹاک ختم ہو جاتا ہے"], a:1,
+   why:"سب کو بیچنا، کسی کو نہ بیچنے کے برابر ہے — بات کسی کے دل کو نہیں لگتی۔"},
+  {q:"ہدف گاہک کی تعریف میں کون سی پانچ باتیں لکھتے ہیں؟",
+   o:["نام، گھر، گاڑی، موبائل، بینک","عمر، علاقہ، آمدنی، اصل مشکل اور وہ آن لائن کہاں ملتا ہے","قیمت، رنگ، سائز، وزن، پیکنگ","دن، مہینہ، سال، وقت، جگہ"], a:1,
+   why:"یہ پانچ باتیں آپ کی مارکیٹنگ کی بنیاد ہیں۔"},
+  {q:"گاہک واضح ہو جائے تو کیا کیا واضح ہو جاتا ہے؟",
+   o:["صرف دکان کا بورڈ","تصویر، قیمت اور اشتہار","صرف ڈیلیوری کا وقت","کچھ بھی نہیں"], a:1,
+   why:"جتنا واضح گاہک، اتنی واضح آپ کی تصویر، قیمت اور اشتہار۔"},
+  {q:"اپنے ہدف گاہک کو کیسے سوچنا چاہیے؟",
+   o:["ایک ہجوم کی طرح","ایک اصل انسان کی طرح — اس کا نام رکھ کر، اس کا دن تصور کر کے","صرف نمبروں میں","حریف کی طرح"], a:1,
+   why:"جب آپ ایک اصل انسان کے لیے لکھیں گے تو ہزاروں ویسے ہی لوگ سمجھیں گے۔"},
+  {q:"کتاب کی مثال میں کراچی اور لاہور کی ملازمت پیشہ خواتین کو کیا چاہیے تھا؟",
+   o:["مہنگا ڈیزائنر سوٹ","وقت کم تھا، اس لیے تیار کھانا","نئی گاڑی","بڑا گھر"], a:1,
+   why:"گاہک کی اصل مشکل سمجھ آ جائے تو ہر پوسٹ اسی گاہک سے بات کرتی ہے۔"}
+]},
+{ title:"پروڈکٹ یا خدمت کی مکمل تفصیل", questions:[
+  {q:"گاہک اصل میں کیا خریدتا ہے؟",
+   o:["صرف چیز","فائدہ","صرف پیکنگ","صرف نام"], a:1,
+   why:"گاہک چیز نہیں خریدتا، فائدہ خریدتا ہے۔"},
+  {q:"پیشکش کی تفصیل میں سب سے پہلے کیا لکھنا چاہیے؟",
+   o:["خصوصیت","اپنی تعریف","فائدہ","حریف کی برائی"], a:2,
+   why:"تفصیل میں فائدہ پہلے رکھیں، خصوصیت بعد میں۔"},
+  {q:"یہ بتانا کیوں ضروری ہے کہ پیشکش میں کیا شامل نہیں ہے؟",
+   o:["تاکہ گاہک ڈر جائے","واضح شرطیں بعد کی لڑائی ختم کرتی ہیں اور اعتماد بڑھاتی ہیں","تاکہ قیمت بڑھ سکے","اس کی کوئی ضرورت نہیں"], a:1,
+   why:"جو شامل نہیں، وہ بھی پہلے سے بتائیں — صاف تفصیل سے سوال کم اور آرڈر زیادہ ہوتے ہیں۔"},
+  {q:"اگر آپ خدمت بیچ رہے ہیں تو تفصیل میں کیا بتانا چاہیے؟",
+   o:["صرف اپنی عمر","کام کتنے دن میں مکمل ہوگا اور گاہک کو آخر میں کیا ملے گا","صرف دفتر کا پتہ","کچھ بھی نہیں"], a:1,
+   why:"خدمت میں وقت اور آخری نتیجہ واضح کرنا سب سے ضروری ہے۔"},
+  {q:"کتاب کی مثال میں ڈیزائنر نے اپنی پیشکش کیسے لکھی تھی؟",
+   o:["مہینے کی ۱۲ سوشل میڈیا پوسٹس، دو دن میں ڈیلیوری، ایک تبدیلی مفت","جب چاہیں، جو چاہیں","صرف ایک پوسٹ، کوئی تبدیلی نہیں","قیمت بعد میں بتائیں گے"], a:0,
+   why:"گاہک کو پہلے دن سے معلوم تھا کہ کیا ملے گا، اس لیے آرڈر میں دیر نہیں ہوتی تھی۔"}
+]},
+{ title:"قیمت، لاگت اور منافع کا منصوبہ", questions:[
+  {q:"قیمت رکھنے سے پہلے سب سے پہلے کیا کرنا چاہیے؟",
+   o:["حریف کی قیمت نقل کرنا","پوری لاگت نکالنا","رعایت کا اعلان کرنا","اشتہار لگانا"], a:1,
+   why:"پہلے پوری لاگت نکالیں، پھر اس پر مناسب منافع رکھ کر قیمت بنائیں۔"},
+  {q:"لاگت میں کون کون سے خرچ شامل کرنے چاہئیں؟",
+   o:["صرف چیز کی قیمت","چیز کی قیمت، پیکنگ، ڈیلیوری، اشتہار اور آپ کا وقت","صرف ڈیلیوری","کوئی خرچ نہیں"], a:1,
+   why:"لاگت میں وقت اور اشتہار بھی شامل کریں، ورنہ منافع کا حساب غلط ہوگا۔"},
+  {q:"حریف سے مہنگی قیمت کب چل سکتی ہے؟",
+   o:["جب وجہ واضح ہو — بہتر معیار، تیز ڈیلیوری یا اچھی خدمت","بغیر کسی وجہ کے","جب گاہک مجبور ہو","کبھی نہیں چل سکتی"], a:0,
+   why:"بازار کی قیمت دیکھیں، مگر نقل نہ کریں — مہنگی قیمت کی وجہ واضح ہونی چاہیے۔"},
+  {q:"بہت کم قیمت رکھنے کا نقصان کیا ہے؟",
+   o:["گاہک خوش ہوتا ہے","شک پیدا ہوتا ہے اور منافع ختم ہو جاتا ہے","فروخت ہمیشہ بڑھتی ہے","کوئی نقصان نہیں"], a:1,
+   why:"بہت کم قیمت شک اور نقصان دونوں لاتی ہے۔"},
+  {q:"کتاب کی مثال: عطر کی بوتل ۶۰۰ میں لی، پیکنگ اور ڈیلیوری پر ۲۵۰ لگے، قیمت ۱۲۰۰ رکھی۔ فی بوتل منافع کتنا ہوا؟",
+   o:["۶۰۰ روپے","۳۵۰ روپے","۲۵۰ روپے","۱۲۰۰ روپے"], a:1,
+   why:"۱۲۰۰ میں سے ۸۵۰ لاگت نکلی تو ۳۵۰ منافع بچا — حساب لکھا ہو تو رعایت بھی محفوظ رہتی ہے۔"}
+]},
+{ title:"ابتدائی سرمایہ اور بجٹ بنانا", questions:[
+  {q:"ابتدائی سرمایہ کسے کہتے ہیں؟",
+   o:["پہلی سیل کے بعد کی کمائی","وہ رقم جو پہلی سیل سے پہلے لگے گی","بینک کا قرض","مہینے کا کرایہ"], a:1,
+   why:"اسٹاک یا اوزار، پیکنگ، انٹرنیٹ اور اشتہار کی چھوٹی آزمائش — یہ سب ابتدائی سرمایہ ہے۔"},
+  {q:"بجٹ کے تین حصے کون سے رکھنے چاہئیں؟",
+   o:["ضروری خرچ، آزمائشی خرچ اور بچت","کھانا، کپڑے اور گھومنا","اشتہار، اشتہار اور اشتہار","کوئی حصہ نہیں"], a:0,
+   why:"ضروری جو لازم ہے، آزمائشی جو سیکھنے کے لیے ہے، اور بچت مشکل وقت کے لیے۔"},
+  {q:"سارا سرمایہ پہلے دن لگا دینا کیسا ہے؟",
+   o:["بہترین طریقہ ہے","نہیں — آدھا بچا کر رکھیں تاکہ پہلی غلطی کے بعد بھی کام چل سکے","لازمی ہے","اس سے منافع یقینی ہو جاتا ہے"], a:1,
+   why:"سارا سرمایہ پہلے دن نہ لگائیں؛ بچت آپ کو رکے بغیر سیکھنے دیتی ہے۔"},
+  {q:"قرض لے کر بڑا آغاز کرنا کیسا ہے؟",
+   o:["محفوظ ہے","خطرناک ہے — چھوٹے بجٹ سے شروع کر کے کمائی سے بڑھنا محفوظ راستہ ہے","لازمی ہے","اس سے کامیابی یقینی ہے"], a:1,
+   why:"قرض سے بڑا آغاز خطرناک ہوتا ہے؛ کمائی سے بڑھنا پائیدار راستہ ہے۔"},
+  {q:"کتاب کی مثال میں ۱۵ ہزار کے بجٹ والے نوجوان نے رقم کیسے بانٹی؟",
+   o:["ساری اشتہار پر لگا دی","۷ ہزار اسٹاک، ۳ ہزار اشتہار کی آزمائش، ۵ ہزار بچت","ساری بچا لی، کچھ شروع نہ کیا","۱۵ ہزار کا ایک ہی اسٹاک لے لیا"], a:1,
+   why:"پہلا اسٹاک آہستہ بکا تو بچت سے کام چلتا رہا اور وہ رکے بغیر سیکھتا رہا۔"}
+]},
+{ title:"مارکیٹنگ کا ابتدائی منصوبہ", questions:[
+  {q:"مارکیٹنگ کا اصل مطلب کیا ہے؟",
+   o:["صرف اشتہار پر پیسہ لگانا","صحیح بات، صحیح لوگوں تک، بار بار پہنچانا","صرف رعایت دینا","صرف پیج بنانا"], a:1,
+   why:"مارکیٹنگ یعنی صحیح بات صحیح لوگوں تک بار بار پہنچانا۔"},
+  {q:"شروع میں کتنے پلیٹ فارم پر کام کرنا کافی ہے؟",
+   o:["تمام پلیٹ فارم ایک ساتھ","ایک یا دو جگہیں","کوئی بھی نہیں","کم از کم دس"], a:1,
+   why:"شروع میں ایک یا دو جگہیں کافی ہیں — جہاں آپ کا گاہک ملتا ہے۔"},
+  {q:"مواد (پوسٹوں) کی تین قسمیں کون سی رکھنی چاہئیں؟",
+   o:["فائدہ بتانے والی، اعتماد بنانے والی اور فروخت والی","صرف فروخت والی","صرف مذاق والی","صرف اپنی تصویر والی"], a:0,
+   why:"فائدہ، اعتماد اور فروخت — تینوں قسم کا مواد رکھیں۔"},
+  {q:"صرف بیچنے والی پوسٹیں لگانے کا نتیجہ کیا ہوتا ہے؟",
+   o:["لوگ خوش ہوتے ہیں","لوگ تنگ آ جاتے ہیں","فروخت یقینی ہو جاتی ہے","کوئی فرق نہیں پڑتا"], a:1,
+   why:"صرف فروخت والی پوسٹوں سے لوگ تنگ آ جاتے ہیں۔"},
+  {q:"اشتہار پر پیسہ لگانے سے پہلے کیا کرنا سمجھداری ہے؟",
+   o:["بڑا اشتہار لگا دینا","پہلے مفت مارکیٹنگ سے آزمائیں، جو پوسٹ خود چلے اسی پر چھوٹا اشتہار لگائیں","قرض لے کر اشتہار لگانا","اشتہار کبھی نہ لگانا"], a:1,
+   why:"پہلے مفت آزمائیں، پھر چھوٹا اشتہار — یہی سمجھداری ہے۔"}
+]},
+{ title:"فروخت اور آرڈر کا نظام", questions:[
+  {q:"آرڈر کا نظام کیسا ہونا چاہیے؟",
+   o:["اتنا مشکل کہ گاہک سوچتا رہے","اتنا آسان کہ گاہک کو سوچنا نہ پڑے","صرف فون پر","ہر گاہک کے لیے الگ"], a:1,
+   why:"آرڈر کا راستہ اتنا آسان ہو کہ گاہک سوچے نہیں، بس آرڈر کر دے۔"},
+  {q:"ہر پوسٹ میں کون سی چار باتیں واضح ہونی چاہئیں؟",
+   o:["آرڈر کہاں ہوگا، جواب کتنی دیر میں، ادائیگی کیسے، ڈیلیوری کتنے دن میں","نام، عمر، شہر، شوق","رنگ، سائز، وزن، خوشبو","دن، تاریخ، وقت، موسم"], a:0,
+   why:"یہ چار باتیں واضح ہوں تو سوال آدھے رہ جاتے ہیں اور آرڈر بڑھتے ہیں۔"},
+  {q:"ہر آرڈر کے ریکارڈ میں کیا لکھنا چاہیے؟",
+   o:["صرف گاہک کا نام","نام، پتہ، چیز، رقم اور حالت — روانہ ہوا یا پہنچ گیا","صرف رقم","کچھ بھی نہیں"], a:1,
+   why:"ریکارڈ ہو تو غلطی کم ہوتی ہے اور گاہک مطمئن رہتا ہے۔"},
+  {q:"جواب کی رفتار کا فروخت سے کیا تعلق ہے؟",
+   o:["کوئی تعلق نہیں","جو سیلر جلد اور نرمی سے جواب دیتا ہے، گاہک اسی کے پاس رکتا ہے","دیر سے جواب دینا بہتر ہے","جواب نہ دینا بہتر ہے"], a:1,
+   why:"تیز اور نرم جواب فروخت بڑھاتا ہے — یہ فروخت کا راز ہے۔"},
+  {q:"کتاب کی مثال میں سیلر نے ہر پوسٹ کے نیچے کیا لکھا تھا؟",
+   o:["قیمت ان باکس میں پوچھیں","آرڈر کے لیے واٹس ایپ کریں، کیش آن ڈیلیوری، دو سے تین دن میں ڈیلیوری","ابھی آرڈر بند ہیں","صرف دوستوں کے لیے"], a:1,
+   why:"نظام پہلے سے واضح تھا، اس لیے سوال آدھے رہ گئے اور آرڈر دگنے ہو گئے۔"}
+]},
+{ title:"ٹیم، وقت اور روزمرہ انتظام", questions:[
+  {q:"شروع میں آپ کی ٹیم اکثر کون ہوتا ہے؟",
+   o:["بڑی ٹیم","آپ خود — اس لیے وقت کا انتظام سب سے اہم ہے","حریف","کوئی نہیں"], a:1,
+   why:"شروع میں آپ ہی ٹیم ہیں، اس لیے وقت سنبھالنا سب سے اہم ہے۔"},
+  {q:"روزمرہ کے کاموں میں کیا کیا شامل ہے؟",
+   o:["پیغامات کا جواب، پوسٹ لگانا، آرڈر تیار کرنا اور حساب لکھنا","صرف سونا","صرف اشتہار دیکھنا","صرف اسٹاک گننا"], a:0,
+   why:"ہر کام کا مقرر وقت ہو تو دن بکھرتا نہیں۔"},
+  {q:"کام کسی دوسرے کو بانٹنے سے پہلے کیا کرنا چاہیے؟",
+   o:["کچھ نہ بتائیں","کام کا طریقہ لکھ کر دیں تاکہ معیار ایک جیسا رہے","سارا کام ایک دن میں دے دیں","قیمت بڑھا دیں"], a:1,
+   why:"طریقہ لکھ کر دینے سے چھوٹی ٹیم بھی نظام سے مضبوط ہوتی ہے۔"},
+  {q:"آرام اور گھر کے وقت کی حفاظت کیوں ضروری ہے؟",
+   o:["اس کی کوئی ضرورت نہیں","تھکا ہوا ذہن غلط فیصلے کرتا ہے","آرام سے فروخت رک جاتی ہے","صرف چھٹی کے دن آرام کریں"], a:1,
+   why:"باقاعدگی لمبی دوڑ جیتی ہے، جلد بازی نہیں۔"},
+  {q:"کتاب کی مثال میں سیلر نے دن کا جدول کیسے بنایا تھا؟",
+   o:["سارا دن موبائل","صبح پیغامات، دوپہر پیکنگ، شام حساب","صرف رات کو کام","کوئی جدول نہیں تھا"], a:1,
+   why:"مقرر وقت سے آرڈر وقت پر جانے لگے اور رات کو آرام بھی ملنے لگا۔"}
+]},
+{ title:"خطرات اور ان کا حل پہلے سے سوچنا", questions:[
+  {q:"پلان میں ہر بڑے خطرے کے سامنے کیا لکھنا چاہیے؟",
+   o:["ڈر کی باتیں","اس کا حل پہلے سے","حریف کا نام","کچھ بھی نہیں"], a:1,
+   why:"ہر بڑے خطرے کے سامنے اس کا حل پہلے سے لکھیں۔"},
+  {q:"سوچا ہوا خطرہ کتنا رہ جاتا ہے؟",
+   o:["دگنا ہو جاتا ہے","آدھا رہ جاتا ہے","ختم ہی نہیں ہوتا","بڑھ جاتا ہے"], a:1,
+   why:"سوچا ہوا خطرہ آدھا رہ جاتا ہے — یہی اس سبق کی اہم بات ہے۔"},
+  {q:"اسٹاک نہ بکنے کے خطرے کا چھوٹا حل کیا ہے؟",
+   o:["بہت سا اسٹاک بھر لیں","اسٹاک کم رکھیں تاکہ نہ بکے تو نقصان چھوٹا ہو","قیمت آدھی کر دیں","کاروبار بند کر دیں"], a:1,
+   why:"چھوٹی احتیاطیں بڑے نقصان سے بچاتی ہیں۔"},
+  {q:"اشتہار کے نقصان سے بچنے کا طریقہ کیا ہے؟",
+   o:["بڑی رقم کا اشتہار لگائیں","اشتہار چھوٹی رقم سے آزمائیں","اشتہار کبھی نہ لگائیں","قرض لے کر اشتہار لگائیں"], a:1,
+   why:"اشتہار چھوٹی رقم سے آزمائیں اور واپسی کی شرط پہلے بتائیں۔"},
+  {q:"خطرہ دیکھ کر صحیح رویہ کیا ہے؟",
+   o:["رک جانا","خطرہ لکھنا، حل سوچنا اور چھوٹا قدم اٹھانا","آنکھیں بند کر لینا","سب کو بتا کر ڈرانا"], a:1,
+   why:"رکنا حل نہیں — چھوٹا قدم اٹھانا ہی کاروباری سمجھ ہے۔"}
+]},
+{ title:"پہلے 30 دن کا عملی منصوبہ", questions:[
+  {q:"پہلے ۳۰ دن کا پہلا ہفتہ کس کام کا رکھنا چاہیے؟",
+   o:["جائزے کا","تیاری کا — پیج بنانا، تصویریں اور تفصیل تیار کرنا","چھٹی کا","بڑے اشتہار کا"], a:1,
+   why:"پہلا ہفتہ تیاری کا، دوسرا آزمائش کا رکھیں۔"},
+  {q:"دوسرے ہفتے میں کیا کرنا چاہیے؟",
+   o:["آزمائش — پہلی پوسٹیں، پہلے پیغامات اور پہلا چھوٹا آرڈر","حساب بند کرنا","اسٹاک ختم کرنا","پیج بند کرنا"], a:0,
+   why:"دوسرا ہفتہ آزمائش کا ہے: پہلی پوسٹیں اور پہلا چھوٹا آرڈر۔"},
+  {q:"تیسرے ہفتے کا کام کیا ہے؟",
+   o:["بہتری — جو چلا اسے بڑھائیں، جو نہ چلا اسے بدلیں","سب کچھ دوبارہ شروع کرنا","آرام کرنا","قیمت ختم کرنا"], a:0,
+   why:"تیسرا ہفتہ بہتری کا اور چوتھا جائزے کا ہوتا ہے۔"},
+  {q:"چوتھے ہفتے کے جائزے میں کیا دیکھنا چاہیے؟",
+   o:["صرف موسم","کتنی سیل ہوئی، کتنا خرچ ہوا، گاہک نے کیا کہا","صرف حریف کی پوسٹیں","کچھ بھی نہیں"], a:1,
+   why:"یہ جائزہ اگلے مہینے کا پلان بناتا ہے۔"},
+  {q:"پہلے ۳۰ دن کا اصل مقصد کیا ہے؟",
+   o:["امیر ہو جانا","نظام چلانا سیکھنا","بڑی دکان کھولنا","حریف کو ہرانا"], a:1,
+   why:"پہلے تیس دن نظام سیکھنا مقصد ہے — نظام چل پڑے تو کمائی اس کے پیچھے آتی ہے۔"}
+]},
+{ title:"اپنا بزنس پلان مکمل کر کے اگلا قدم", questions:[
+  {q:"مکمل بزنس پلان کن حصوں کو جوڑ کر بنتا ہے؟",
+   o:["صرف قیمت اور اشتہار","مقصد، گاہک، پیشکش، قیمت، بجٹ، مارکیٹنگ، آرڈر نظام، وقت، خطرے اور ۳۰ دن کا جدول","صرف نام اور لوگو","صرف اسٹاک اور ڈیلیوری"], a:1,
+   why:"تمام حصے جوڑیں تو مکمل بزنس پلان بنتا ہے۔"},
+  {q:"اپنے پلان کو کتنی بار دیکھنا چاہیے؟",
+   o:["کبھی نہیں","ہر ہفتے ایک نظر — کہ کام پلان کے مطابق چل رہا ہے یا نہیں","سال میں ایک بار","صرف نقصان پر"], a:1,
+   why:"پلان ایک جگہ لکھ کر ہفتہ وار دیکھیں۔"},
+  {q:"پلان میں تبدیلی کیسے کرنی چاہیے؟",
+   o:["گھبراہٹ میں فوراً","سوچ کر اور لکھ کر","بغیر بتائے","ہر روز"], a:1,
+   why:"تبدیلی سوچ کر اور لکھ کر کریں، گھبراہٹ میں نہیں۔"},
+  {q:"کیا بزنس پلان پتھر پر لکیر ہوتا ہے؟",
+   o:["ہاں، کبھی نہیں بدلتا","نہیں — بازار بدلے تو پلان بھی بدلیں","صرف بڑے کاروبار کا بدلتا ہے","پلان بنانا ہی نہیں چاہیے"], a:1,
+   why:"لکھا ہوا پلان بتاتا ہے کہ تبدیلی کہاں اور کیوں ہوئی۔"},
+  {q:"کتاب کے آخری عملی کام کے مطابق آپ کا اگلا قدم کیا ہونا چاہیے؟",
+   o:["انتظار کرنا","اپنا مکمل پلان ایک کاپی یا فائل میں ترتیب سے لکھنا اور پہلے قدم کی تاریخ مقرر کرنا","نیا آئیڈیا سوچنا","سب کچھ بھول جانا"], a:1,
+   why:"لکھا ہوا پلان اگلا قدم واضح کرتا ہے — تاریخ مقرر کریں اور شروع کریں۔"}
+]}
+];
+
+var PASS_MARK = 4;          /* 4/5 = pass */
+var FINAL_PASS = 9;         /* poori kitab ka test: 9/12 = pass */
+var FINAL_TITLE = "پوری کتاب کا ٹیسٹ";
+/* Final test: har sabaq se aik sawal (levels ke sawalon mein se chuna hua) */
+var FINAL_QUESTIONS = LEVELS.map(function(lv, i){ return lv.questions[i % lv.questions.length]; });          /* 4/5 = pass; agla level sirf kitab ke button se khulta hai */
+var XP_PER_CORRECT = 20;    /* XP from best score of each level */
+var STORE_KEY = "zsh-part03-quiz-v1";
+var LETTERS = ["ا","ب","ج","د"];
+var URDU_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+
+function ur(n){ return String(n).replace(/[0-9]/g, function(d){ return URDU_DIGITS[+d]; }); }
+function $(id){ return document.getElementById(id); }
+function starsFor(score){ return score >= 5 ? 3 : score >= 4 ? 2 : score >= 3 ? 1 : 0; }
+function starsForFinal(score){ return score >= 12 ? 3 : score >= 10 ? 2 : score >= 9 ? 1 : 0; }
+function questionsFor(n){ return n === 13 ? FINAL_QUESTIONS : LEVELS[n-1].questions; }
+function finalPassed(){ return (state.finalBest || 0) >= FINAL_PASS; }
+
+/* ---------- state (localStorage, survives reopen) ---------- */
+var state = { unlocked:1, best:{}, finalBest:0, sound:true, name:"" };
+try {
+  var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && typeof saved === "object") {
+    state.unlocked = Math.min(12, Math.max(1, saved.unlocked || 1));
+    state.best = saved.best || {};
+    state.finalBest = saved.finalBest || 0;
+    state.sound = saved.sound !== false;
+    state.name = saved.name || "";
+  }
+} catch(e) {}
+function save(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+function totalXP(){
+  var xp = 0;
+  for (var k in state.best) xp += state.best[k] * XP_PER_CORRECT;
+  xp += (state.finalBest || 0) * XP_PER_CORRECT;
+  return xp;
+}
+function totalStars(){
+  var s = 0;
+  for (var k in state.best) s += starsFor(state.best[k]);
+  s += starsForFinal(state.finalBest || 0);
+  return s;
+}
+function passedCount(){
+  var c = 0;
+  for (var n = 1; n <= 12; n++) if ((state.best[n] || 0) >= PASS_MARK) c++;
+  return c;
+}
+function totalScore(){
+  var t = state.finalBest || 0;
+  for (var n = 1; n <= 12; n++) t += state.best[n] || 0;
+  return t;
+}
+
+/* ---------- sound (WebAudio, no external files) ---------- */
+var audioCtx = null;
+function tone(freq, start, dur, type, vol){
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    var t = audioCtx.currentTime + start;
+    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = type || "sine"; osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.16, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  } catch(e) {}
+}
+function sndCorrect(){ tone(659.25,0,0.22); tone(987.77,0.11,0.32); }
+function sndWrong(){ tone(196,0,0.30,"triangle",0.14); tone(164.81,0.10,0.34,"triangle",0.12); }
+function sndClick(){ tone(523.25,0,0.09,"sine",0.07); }
+function sndFanfare(){ [523.25,659.25,783.99,1046.5].forEach(function(f,i){ tone(f,i*0.13,0.38); }); }
+
+/* ---------- screens ---------- */
+function show(id){
+  ["screen-home","screen-quiz","screen-result","screen-cert"].forEach(function(s){
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo(0,0);
+}
+
+var LOCK_SVG = '<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>';
+
+function starRow(n){
+  var h = "";
+  for (var i = 1; i <= 3; i++) h += '<span class="' + (i <= n ? "on" : "") + '">★</span>';
+  return h;
+}
+
+function renderHome(){
+  $("st-xp").textContent = ur(totalXP());
+  $("st-stars").textContent = ur(totalStars());
+  $("st-levels").textContent = ur(passedCount()) + "/" + ur(12);
+  var pct = Math.round(passedCount() / 12 * 100);
+  $("home-bar").style.width = pct + "%";
+  $("home-bar-pct").textContent = ur(pct) + "٪";
+  $("btn-sound").textContent = state.sound ? "آواز: آن" : "آواز: بند";
+  $("btn-final-home").classList.toggle("hidden", !(passedCount() === 12 && !finalPassed()));
+  $("btn-cert-home").classList.toggle("hidden", !finalPassed());
+
+  var box = $("levels");
+  box.innerHTML = "";
+  LEVELS.forEach(function(lv, i){
+    var n = i + 1;
+    var locked = n > state.unlocked;
+    var best = state.best[n];
+    var done = best !== undefined && best >= PASS_MARK;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "level" + (locked ? " locked" : "") + (done ? " done" : "");
+    b.setAttribute("aria-label", "لیول " + ur(n) + " — " + lv.title + (locked ? " (بند ہے)" : ""));
+    var stateTxt = locked ? LOCK_SVG + " کتاب کے اسی سبق کے بٹن سے کھلے گا"
+      : done ? "مکمل — بہترین اسکور " + ur(best) + "/" + ur(5) + "، دوبارہ کھیل سکتے ہیں"
+      : best !== undefined ? "بہترین اسکور " + ur(best) + "/" + ur(5) + " — پاس کے لیے " + ur(PASS_MARK) + " درست چاہئیں"
+      : "۵ سوال — شروع کریں";
+    b.innerHTML =
+      '<span class="top"><span class="no">LEVEL ' + n + '</span>' +
+      '<span class="stars">' + starRow(best !== undefined ? starsFor(best) : 0) + '</span></span>' +
+      '<span class="name">' + lv.title + '</span>' +
+      '<span class="state">' + stateTxt + '</span>';
+    b.addEventListener("click", function(){
+      if (locked) { sndWrong(); return; }
+      sndClick(); startLevel(n);
+    });
+    box.appendChild(b);
+  });
+  show("screen-home");
+}
+
+/* ---------- quiz flow ---------- */
+var cur = { level:1, idx:0, score:0, answered:false };
+
+function startLevel(n){
+  cur = { level:n, idx:0, score:0, answered:false, total:questionsFor(n).length };
+  $("quiz-title").textContent = n === 13 ? FINAL_TITLE + " — ۱۲ سوال" : "لیول " + ur(n) + " — " + LEVELS[n-1].title;
+  show("screen-quiz");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var item = questionsFor(cur.level)[cur.idx];
+  cur.answered = false;
+  $("q-count").textContent = "سوال " + ur(cur.idx + 1) + " از " + ur(cur.total);
+  $("quiz-score").textContent = "درست: " + ur(cur.score);
+  $("quiz-bar").style.width = (cur.idx / cur.total * 100) + "%";
+  $("q-text").textContent = item.q;
+  $("q-feedback").className = "feedback hidden";
+  $("next-row").classList.add("hidden");
+  $("btn-next").textContent = cur.idx === cur.total - 1 ? "نتیجہ دیکھیں" : "اگلا سوال";
+
+  /* Shuffle option order every play so the correct answer moves around. */
+  cur.order = [0,1,2,3];
+  for (var s = 3; s > 0; s--) {
+    var r = Math.floor(Math.random() * (s + 1));
+    var tmp = cur.order[s]; cur.order[s] = cur.order[r]; cur.order[r] = tmp;
+  }
+  var box = $("q-opts");
+  box.innerHTML = "";
+  cur.order.forEach(function(origIdx, pos){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + LETTERS[pos] + '</span><span></span>';
+    b.lastChild.textContent = item.o[origIdx];
+    b.addEventListener("click", function(){ answer(pos, b); });
+    box.appendChild(b);
+  });
+}
+
+function answer(pos, btn){
+  if (cur.answered) return;
+  cur.answered = true;
+  var item = questionsFor(cur.level)[cur.idx];
+  var chosen = cur.order[pos];
+  var opts = $("q-opts").children;
+  var fb = $("q-feedback");
+  for (var j = 0; j < opts.length; j++) {
+    opts[j].disabled = true;
+    if (cur.order[j] === item.a) opts[j].classList.add("correct");
+    else if (j === pos) opts[j].classList.add("wrong");
+    else opts[j].classList.add("dim");
+  }
+  if (chosen === item.a) {
+    cur.score++;
+    sndCorrect();
+    fb.className = "feedback good";
+    fb.innerHTML = "<b>شاباش! درست جواب۔</b><br>";
+    fb.appendChild(document.createTextNode(item.why));
+  } else {
+    sndWrong();
+    btn.classList.add("shake");
+    fb.className = "feedback bad";
+    fb.innerHTML = "<b>افسوس، یہ جواب درست نہیں۔</b><br>درست جواب: ";
+    var strong = document.createElement("b");
+    strong.textContent = item.o[item.a];
+    fb.appendChild(strong);
+    fb.appendChild(document.createElement("br"));
+    fb.appendChild(document.createTextNode(item.why));
+  }
+  $("quiz-score").textContent = "درست: " + ur(cur.score);
+  $("quiz-bar").style.width = ((cur.idx + 1) / cur.total * 100) + "%";
+  $("next-row").classList.remove("hidden");
+  $("btn-next").focus();
+}
+
+function finishLevel(){
+  var n = cur.level, score = cur.score;
+  if (n === 13) { finishFinal(score); return; }
+  var passed = score >= PASS_MARK;
+  if (state.best[n] === undefined || score > state.best[n]) state.best[n] = score;
+  save();
+
+  $("res-stars").innerHTML = starRow(starsFor(score));
+  $("res-score").innerHTML = "آپ کا اسکور: <b>" + ur(score) + " / " + ur(5) + "</b>" +
+    " &nbsp;•&nbsp; XP: <b>" + ur(totalXP()) + "</b>";
+  if (passed) {
+    sndFanfare(); confetti();
+    $("res-title").textContent = n === 12 ? "آخری لیول بھی مکمل!" : "مبارک ہو! لیول پاس ہو گیا";
+    if (passedCount() === 12 && !finalPassed()) {
+      $("res-msg").textContent = "تمام ۱۲ لیول مکمل ہو گئے ہیں۔ اب پوری کتاب کا ٹیسٹ دیں — ۱۲ سوال، ہر سبق سے ایک سوال۔ پاس ہونے کے لیے ۹ درست جواب چاہئیں۔";
+      $("btn-res-final").classList.remove("hidden");
+      $("btn-res-cert").classList.add("hidden");
+    } else if (passedCount() === 12 && finalPassed()) {
+      $("res-msg").textContent = "تمام لیول اور پوری کتاب کا ٹیسٹ مکمل ہے۔ اپنا سرٹیفکیٹ دیکھیں۔";
+      $("btn-res-final").classList.add("hidden");
+      $("btn-res-cert").classList.remove("hidden");
+    } else {
+      $("res-msg").textContent = (score === 5
+        ? "پانچوں جواب درست — تین ستارے! آپ واقعی ہیرو ہیں۔ "
+        : "بہت خوب! چاہیں تو دوبارہ کھیل کر تین ستارے بھی لے سکتے ہیں۔ ") +
+        "اگلا سبق کتاب سے پڑھیں، پھر اسی سبق کا کوئز کھیلیں۔";
+      $("btn-res-final").classList.add("hidden");
+      $("btn-res-cert").classList.add("hidden");
+    }
+  } else {
+    $("res-title").textContent = "کوئی بات نہیں، دوبارہ کوشش کریں";
+    $("res-msg").textContent = "پاس ہونے کے لیے ۵ میں سے کم از کم ۴ درست جواب چاہئیں۔ سبق ایک بار پھر پڑھ کر دوبارہ کھیلیں — آپ کر سکتے ہیں!";
+    $("btn-res-final").classList.add("hidden");
+    $("btn-res-cert").classList.add("hidden");
+  }
+  show("screen-result");
+}
+
+function finishFinal(score){
+  var passed = score >= FINAL_PASS;
+  if (score > (state.finalBest || 0)) state.finalBest = score;
+  save();
+  $("res-stars").innerHTML = starRow(starsForFinal(score));
+  $("res-score").innerHTML = "پوری کتاب کے ٹیسٹ کا اسکور: <b>" + ur(score) + " / " + ur(12) + "</b>" +
+    " &nbsp;•&nbsp; کل اسکور: <b>" + ur(totalScore()) + " / " + ur(72) + "</b>" +
+    " &nbsp;•&nbsp; XP: <b>" + ur(totalXP()) + "</b>";
+  $("btn-res-final").classList.add("hidden");
+  if (passed) {
+    sndFanfare(); confetti();
+    $("res-title").textContent = "مبارک ہو! پوری کتاب کا ٹیسٹ پاس ہو گیا";
+    $("res-msg").textContent = "آپ نے پوری کتاب کا ٹیسٹ پاس کر لیا۔ اپنا سرٹیفکیٹ دیکھیں، جس میں ہر لیول کی کارکردگی اور کل اسکور درج ہے۔";
+    $("btn-res-cert").classList.remove("hidden");
+  } else {
+    $("res-title").textContent = "کوئی بات نہیں، دوبارہ کوشش کریں";
+    $("res-msg").textContent = "پوری کتاب کا ٹیسٹ پاس کرنے کے لیے ۱۲ میں سے کم از کم ۹ درست جواب چاہئیں۔ کتاب کے اسباق ایک بار پھر دہرا کر دوبارہ ٹیسٹ دیں — آپ کر سکتے ہیں!";
+    $("btn-res-cert").classList.add("hidden");
+  }
+  show("screen-result");
+}
+
+function confetti(){
+  var colors = ["#d4af37","#f0c75e","#ffffff","#1d9d5f","#7fb0ff"];
+  for (var i = 0; i < 60; i++) {
+    var d = document.createElement("div");
+    d.className = "confetti";
+    d.style.left = Math.random() * 100 + "vw";
+    d.style.background = colors[i % colors.length];
+    d.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
+    d.style.animationDelay = (Math.random() * 0.5) + "s";
+    document.body.appendChild(d);
+    (function(el){ setTimeout(function(){ el.remove(); }, 4800); })(d);
+  }
+}
+
+/* ---------- certificate ---------- */
+function renderCert(){
+  $("cert-name").textContent = state.name || "طالب علم";
+  $("cert-name-input").value = state.name || "";
+  $("cert-stars").textContent = ur(totalStars());
+  $("cert-xp").textContent = ur(totalXP());
+  $("cert-final").textContent = ur(state.finalBest || 0) + "/" + ur(12);
+  $("cert-total").textContent = ur(totalScore()) + "/" + ur(72);
+  var rows = "<b>ہر لیول کی کارکردگی:</b><br>";
+  LEVELS.forEach(function(lv, i){
+    var n = i + 1, best = state.best[n] || 0;
+    rows += "لیول " + ur(n) + " — " + lv.title + ": " + ur(best) + "/" + ur(5) +
+      " (" + ur(starsFor(best)) + " ستارے)<br>";
+  });
+  rows += "<b>پوری کتاب کا ٹیسٹ: " + ur(state.finalBest || 0) + "/" + ur(12) +
+    " (" + ur(starsForFinal(state.finalBest || 0)) + " ستارے)</b>";
+  $("cert-detail").innerHTML = rows;
+  var d = new Date(), dateTxt;
+  try { dateTxt = d.toLocaleDateString("ur-PK", {day:"numeric", month:"long", year:"numeric"}); }
+  catch(e) { dateTxt = d.toLocaleDateString(); }
+  $("cert-date").textContent = "تاریخ: " + dateTxt;
+  show("screen-cert");
+}
+
+/* ---------- wiring ---------- */
+$("btn-next").addEventListener("click", function(){
+  sndClick();
+  if (cur.idx < cur.total - 1) { cur.idx++; renderQuestion(); }
+  else finishLevel();
+});
+$("btn-quit").addEventListener("click", function(){ sndClick(); renderHome(); });
+$("btn-res-map").addEventListener("click", function(){ sndClick(); renderHome(); });
+$("btn-res-retry").addEventListener("click", function(){ sndClick(); startLevel(cur.level); });
+$("btn-res-cert").addEventListener("click", function(){
+  sndClick();
+  if (finalPassed()) renderCert();
+});
+$("btn-res-final").addEventListener("click", function(){ sndClick(); startLevel(13); });
+$("btn-final-home").addEventListener("click", function(){ sndClick(); startLevel(13); });
+$("btn-cert-home").addEventListener("click", function(){ sndClick(); renderCert(); });
+$("btn-cert-map").addEventListener("click", function(){ sndClick(); renderHome(); });
+$("btn-make-cert").addEventListener("click", function(){
+  state.name = $("cert-name-input").value.trim().slice(0, 40);
+  save(); sndFanfare(); confetti(); renderCert();
+});
+$("btn-sound").addEventListener("click", function(){
+  state.sound = !state.sound; save();
+  $("btn-sound").textContent = state.sound ? "آواز: آن" : "آواز: بند";
+  if (state.sound) sndCorrect();
+});
+$("btn-reset").addEventListener("click", function(){ $("reset-modal").classList.remove("hidden"); });
+$("btn-reset-no").addEventListener("click", function(){ $("reset-modal").classList.add("hidden"); });
+$("btn-reset-yes").addEventListener("click", function(){
+  state = { unlocked:1, best:{}, finalBest:0, sound:state.sound, name:"" };
+  save();
+  $("reset-modal").classList.add("hidden");
+  renderHome();
+});
+
+/* ---------- deep link: kitab ke button se seedha usi sabaq ka level (?level=N) ---------- */
+(function(){
+  var m = /[?&#]level=(\d{1,2})/.exec(window.location.search + window.location.hash);
+  var n = m ? parseInt(m[1], 10) : 0;
+  if (n === 13) {
+    startLevel(13);
+  } else if (n >= 1 && n <= 12) {
+    if (n > state.unlocked) { state.unlocked = n; save(); }
+    startLevel(n);
+  } else {
+    renderHome();
+  }
+})();
+</script>
+</body>
+</html>
