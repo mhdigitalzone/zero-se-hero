@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 02 Challenge | ZERO se HERO Volume 03</title>
+<meta name="description" content="ZERO se HERO Volume 03 — Chapter 02 Challenge — MH DIGITAL ZONE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Nastaliq Urdu',serif;background:radial-gradient(1000px 600px at 50% -10%,#1d3468 0%,#0a1730 55%,#060f22 100%);color:#f5edd8;min-height:100vh;line-height:2.1;padding:18px 14px 40px}
+.wrap{max-width:680px;margin:0 auto}
+.brand{text-align:center;margin:10px 0 4px}
+.brand .zero{font-family:Arial,sans-serif;font-weight:900;letter-spacing:1px;font-size:30px;color:#fff;direction:ltr}
+.brand .zero b{color:#e8b93e}
+.brand .zero small{font-size:16px;color:#e8b93e;font-weight:700}
+.brand .vol{font-family:Arial,sans-serif;letter-spacing:3px;font-size:12px;color:#c9a94e;direction:ltr;margin-top:2px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1.5px solid #c9a94e;border-radius:18px;padding:26px 22px;margin-top:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+h1{font-size:26px;color:#f2cf6b;text-align:center;line-height:1.9}
+.sub{text-align:center;color:#d8cfae;font-size:16px}
+.meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.meta span{background:#0e2148;border:1px solid #c9a94e;color:#f2cf6b;border-radius:999px;padding:2px 16px;font-size:14px}
+.btn{display:block;width:100%;background:linear-gradient(180deg,#f2cf6b,#d9a92e);color:#231a02;border:none;border-radius:14px;font-family:inherit;font-size:19px;font-weight:700;padding:10px 18px;cursor:pointer;margin-top:18px;line-height:1.9}
+.btn:active{transform:scale(.99)}
+.btn.ghost{background:transparent;color:#f2cf6b;border:1.5px solid #c9a94e}
+input[type=text]{width:100%;background:#0e2148;border:1.5px solid #c9a94e;border-radius:12px;color:#fff;font-family:inherit;font-size:18px;padding:8px 16px;text-align:center;line-height:1.9}
+label{display:block;text-align:center;color:#d8cfae;margin:12px 0 4px}
+.progress{height:10px;background:#0e2148;border:1px solid #c9a94e;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.progress div{height:100%;background:linear-gradient(90deg,#d9a92e,#f2cf6b);width:0;transition:width .35s}
+.qcount{text-align:center;color:#c9a94e;font-size:15px}
+.q{font-size:21px;font-weight:700;color:#fff;margin:10px 0 14px;line-height:2}
+.opt{display:block;width:100%;text-align:right;background:#0e2148;border:1.5px solid #33508f;color:#f5edd8;border-radius:14px;font-family:inherit;font-size:17px;padding:8px 18px;margin:10px 0;cursor:pointer;line-height:2}
+.opt:hover{border-color:#c9a94e}
+.opt.right{background:#0d3b22;border-color:#2ecc71;color:#d9ffe8}
+.opt.wrong{background:#451414;border-color:#e74c3c;color:#ffe1de}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{border-radius:14px;padding:10px 18px;margin-top:14px;font-size:16px;display:none}
+.feedback.ok{display:block;background:rgba(46,204,113,.13);border:1px solid #2ecc71}
+.feedback.no{display:block;background:rgba(231,76,60,.13);border:1px solid #e74c3c}
+.score{font-family:Arial,sans-serif;font-size:54px;font-weight:900;color:#f2cf6b;text-align:center;direction:ltr;line-height:1.2}
+.stars{text-align:center;font-size:40px;color:#f2cf6b;letter-spacing:6px;line-height:1.4}
+.stars .off{color:#44557c}
+.result{text-align:center;font-size:20px}
+.foot{text-align:center;color:#8fa0c4;font-size:13px;margin-top:22px;font-family:Arial,sans-serif;letter-spacing:2px;direction:ltr}
+.hidden{display:none}
+/* Certificate */
+.cert{background:linear-gradient(180deg,#fdf8ea,#f7ecc9);color:#1a2a4d;border:3px solid #c9a94e;outline:1.5px solid #c9a94e;outline-offset:-12px;border-radius:10px;padding:38px 26px;text-align:center;margin-top:18px}
+.cert .cbrand{font-family:Arial,sans-serif;font-weight:900;font-size:24px;direction:ltr;color:#0a1730}
+.cert .cbrand b{color:#b98a1c}
+.cert h2{color:#b98a1c;font-size:24px;margin:6px 0}
+.cert .cname{font-size:30px;font-weight:700;color:#0a1730;border-bottom:2px solid #c9a94e;display:inline-block;padding:0 26px;line-height:2}
+.cert p{font-size:16px;color:#33456e}
+.cert .cmeta{font-size:15px;color:#33456e;margin-top:10px}
+@media print{
+ body{background:#fff;padding:0}
+ .brand,.foot,#screen-start,#screen-quiz,#screen-result .card,.noprint{display:none!important}
+ .card{border:none;box-shadow:none;background:none;padding:0;margin:0}
+ .cert{margin:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="brand">
+  <div class="zero">ZERO <small>se</small> <b>HERO</b></div>
+  <div class="vol">VOLUME 03 &nbsp;•&nbsp; ONLINE BUSINESS SERIES</div>
+ </div>
+
+ <section id="screen-start" class="card">
+  <h1>Chapter 02 Challenge</h1>
+  <p class="sub">اپنا ماڈل ڈیزائن کریں<br>Lesson 04 تا Lesson 07</p>
+  <div class="meta"><span>کل سوال: 10</span><span>Pass: 7 / 10</span><span>ہر سوال کے 4 Options</span></div>
+  <p class="sub">ہر سوال کا جواب منتخب کریں، صحیح جواب فوراً معلوم ہو جائے گا۔ آخر میں آپ کا Score اور Stars نظر آئیں گے۔</p>
+  
+  <button class="btn" onclick="startQuiz()">Challenge شروع کریں</button>
+ </section>
+
+ <section id="screen-quiz" class="card hidden">
+  <div class="qcount" id="qcount"></div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="q" id="qtext"></div>
+  <div id="opts"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="btn hidden" id="nextBtn" onclick="nextQ()">اگلا سوال</button>
+ </section>
+
+ <section id="screen-result" class="hidden">
+  <div class="card">
+   <h1 id="resultTitle"></h1>
+   <div class="score" id="scoreNum"></div>
+   <div class="stars" id="stars"></div>
+   <p class="result" id="resultText"></p>
+   <button class="btn ghost noprint" onclick="location.reload()">دوبارہ کوشش کریں</button>
+  </div>
+  
+ </section>
+
+ <div class="foot">MH DIGITAL ZONE</div>
+</div>
+<script>
+var QUESTIONS = [["Offer کا مطلب کیا ہے؟", ["صرف چیز اور قیمت", "وہ پورا وعدہ جو آپ Customer سے کرتے ہیں", "صرف رعایت", "صرف اشتہار"], 1, "کیا ملے گا، کب ملے گا، کیسے ملے گا، یہ سب Offer ہے۔"], ["اچھا Offer کہاں سے شروع ہوتا ہے؟", ["قیمت سے", "Customer کے مسئلے سے", "اپنی تعریف سے", "Competitor سے"], 1, "پہلے مسئلہ، پھر حل، پھر شامل چیزیں، قیمت اور Order کا طریقہ۔"], ["Offer صاف ہونے کا فائدہ کیا ہے؟", ["Customer کے آدھے سوال خود ختم ہو جاتے ہیں", "قیمت بڑھ جاتی ہے", "Courier مفت ہو جاتا ہے", "وقت رک جاتا ہے"], 0, "جتنا صاف Offer، اتنا آسان Customer کا فیصلہ۔"], ["قیمت رکھنے کا صحیح طریقہ کیا ہے؟", ["صرف Competitor دیکھ کر", "پہلے پورا خرچ گنیں، پھر مناسب منافع رکھ کر قیمت بنائیں", "سب سے کم قیمت رکھیں", "اندازے سے رکھیں"], 1, "خرچ نہ گنا تو سیل آئے گی لیکن منافع نہیں آئے گا۔"], ["Package بنانے کا فائدہ کیا ہے؟", ["Customer الجھ جاتا ہے", "Customer کو انتخاب ملتا ہے اور اکثر درمیانہ یا مکمل Package چنتا ہے", "خرچ ختم ہو جاتا ہے", "قیمت چھپ جاتی ہے"], 1, "سادہ، درمیانہ اور مکمل Package انتخاب آسان کرتا ہے۔"], ["زیادہ قیمت رکھنی ہو تو کیا کرنا ہوگا؟", ["Value بھی اسی حساب سے بڑی دکھانی ہوگی", "کچھ نہیں", "قیمت چھپانی ہوگی", "Customer کو ڈرانا ہوگا"], 0, "ورنہ Customer خاموشی سے آگے بڑھ جائے گا۔"], ["بزنس کا خرچ کون سی دو طرح کا ہوتا ہے؟", ["چھوٹا اور بڑا", "ہر سیل کا خرچ اور مہینے کا مقررہ خرچ", "اپنا اور دوسروں کا", "نقد اور ادھار"], 1, "دونوں کو الگ الگ لکھنا ضروری ہے۔"], ["Break-even کا مطلب کیا ہے؟", ["بزنس بند کرنا", "وہ مقام جہاں کمائی اور خرچ برابر ہو جائیں", "سب سے زیادہ منافع", "قرض لینا"], 1, "نہ نقصان نہ منافع، یہی Break-even ہے۔"], ["Break-even کا حساب کیسے لگتا ہے؟", ["مقررہ خرچ تقسیم ایک سیل کی بچت سے", "قیمت ضرب خرچ", "سیل جمع خرچ", "اندازے سے"], 0, "جو نمبر آئے، اتنی سیل مہینے میں کم از کم چاہئیں۔"], ["COD یعنی چیز ملنے پر Payment میں خطرہ کس پر ہوتا ہے؟", ["Courier پر", "چیز واپس آنے کا خطرہ آپ پر ہوتا ہے، لیکن Customer کا اعتماد بڑھتا ہے", "کسی پر نہیں", "Customer پر سارا"], 1, "Advance میں آپ کا خطرہ کم، لیکن اعتماد دلانا پڑتا ہے۔"]];
+var PASS = 7;
+var IS_FINAL = false;
+var idx = 0, score = 0, answered = false, studentName = "";
+function starCount(s){
+  if(IS_FINAL){ if(s>=25) return 3; if(s>=21) return 2; if(s>=18) return 1; return 0; }
+  if(s>=10) return 3; if(s>=8) return 2; if(s>=7) return 1; return 0;
+}
+function startQuiz(){
+  var n = document.getElementById('studentName');
+  if(n){ studentName = n.value.trim(); if(!studentName){ alert('براہ کرم Certificate کے لیے اپنا نام لکھیں'); n.focus(); return; } }
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  showQ();
+}
+function showQ(){
+  answered = false;
+  var q = QUESTIONS[idx];
+  document.getElementById('qcount').textContent = 'سوال ' + (idx+1) + ' / ' + QUESTIONS.length;
+  document.getElementById('bar').style.width = (idx / QUESTIONS.length * 100) + '%';
+  document.getElementById('qtext').textContent = q[0];
+  var box = document.getElementById('opts'); box.innerHTML = '';
+  var letters = ['الف','ب','ج','د'];
+  q[1].forEach(function(opt, i){
+    var b = document.createElement('button');
+    b.className = 'opt'; b.textContent = letters[i] + '۔ ' + opt;
+    b.onclick = function(){ answer(i, b); };
+    box.appendChild(b);
+  });
+  var fb = document.getElementById('feedback'); fb.className = 'feedback'; fb.textContent = '';
+  document.getElementById('nextBtn').classList.add('hidden');
+  window.scrollTo(0,0);
+}
+function answer(i, btn){
+  if(answered) return; answered = true;
+  var q = QUESTIONS[idx];
+  var btns = document.querySelectorAll('.opt');
+  btns.forEach(function(b){ b.disabled = true; });
+  btns[q[2]].classList.add('right');
+  var fb = document.getElementById('feedback');
+  if(i === q[2]){ score++; fb.className = 'feedback ok'; fb.textContent = 'درست جواب! ' + q[3]; }
+  else { btn.classList.add('wrong'); fb.className = 'feedback no'; fb.textContent = 'یہ جواب درست نہیں۔ صحیح جواب اوپر سبز رنگ میں ہے۔ ' + q[3]; }
+  var nb = document.getElementById('nextBtn');
+  nb.textContent = (idx === QUESTIONS.length - 1) ? 'Result دیکھیں' : 'اگلا سوال';
+  nb.classList.remove('hidden');
+}
+function nextQ(){
+  idx++;
+  if(idx < QUESTIONS.length){ showQ(); } else { showResult(); }
+}
+function showResult(){
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+  var total = QUESTIONS.length, pass = score >= PASS, st = starCount(score);
+  document.getElementById('resultTitle').textContent = pass ? 'مبارک ہو! آپ Pass ہو گئے' : 'ابھی Pass نہیں ہوئے';
+  document.getElementById('scoreNum').textContent = score + ' / ' + total;
+  var sh = '';
+  for(var i=0;i<3;i++){ sh += (i < st) ? '★' : '<span class="off">★</span>'; }
+  document.getElementById('stars').innerHTML = sh;
+  document.getElementById('resultText').textContent = pass
+    ? 'آپ نے ' + total + ' میں سے ' + score + ' نمبر لیے اور ' + st + ' Star حاصل کیے۔ بہت خوب، اگلے قدم کی طرف بڑھیں۔'
+    : 'آپ نے ' + total + ' میں سے ' + score + ' نمبر لیے۔ Pass کے لیے ' + PASS + ' نمبر چاہئیں۔ کتاب کے Lessons دوبارہ پڑھ کر پھر کوشش کریں، آپ کر سکتے ہیں۔';
+  var cert = document.getElementById('certificate');
+  if(cert){
+    if(pass){
+      cert.classList.remove('hidden'); document.getElementById('certPrintBtn').classList.remove('hidden');
+      document.getElementById('certName').textContent = studentName;
+      document.getElementById('certScore').textContent = score + ' / ' + total;
+      var s2 = ''; for(var j=0;j<st;j++){ s2 += '★'; }
+      document.getElementById('certStars').textContent = s2;
+      var d = new Date();
+      document.getElementById('certDate').textContent = d.getDate() + ' / ' + (d.getMonth()+1) + ' / ' + d.getFullYear();
+    } else { cert.classList.add('hidden'); }
+  }
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
